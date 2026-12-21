@@ -1,0 +1,6 @@
+question,retries,grounded,answer
+Que signifie le principe Open Closed ?,0,True,Le principe Open Closed (OCP) signifie que les classes doivent être ouvertes à l’extension et fermées à la modification [S1].
+How does backpropagation work?,0,True,The notes do not contain the answer.
+What regularization techniques did we cover?,0,True,The notes do not contain the answer.
+Explain the perceptron learning rule.,0,True,The notes do not contain the answer.
+Que garantit le pattern Singleton ?,0,True,Le pattern Singleton garantit qu’une classe ne possède qu’une seule instance dans tout le système et fournit un point d’accès global à cette instance [S1].
