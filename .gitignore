@@ -1,8 +1,11 @@
 .env
 .venv/
+.venv-crewai/
+.crewai_store/
 __pycache__/
 *.pyc
 mlruns/
 data/processed/
 data/raw/
 .ipynb_checkpoints/
+data/chroma/

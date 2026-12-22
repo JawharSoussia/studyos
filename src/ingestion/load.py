@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 
 import pandas as pd
@@ -29,10 +29,19 @@ def load_pdf(pdf_path: Path) -> list[Document]:
     """Extract one Document record per readable page."""
     reader = PdfReader(str(pdf_path))
     documents: list[Document] = []
+    skipped_pages: list[int] = []
 
     for page_number, page in enumerate(reader.pages, start=1):
-        text = " ".join((page.extract_text() or "").split())
+        raw_text = page.extract_text() or ""
+        # Collapse layout noise within lines but preserve paragraph boundaries
+        # for the chunker. This also avoids joining words split across lines.
+        text = "\n".join(
+            " ".join(line.split())
+            for line in raw_text.splitlines()
+            if line.strip()
+        )
         if len(text) < 30:
+            skipped_pages.append(page_number)
             continue
         documents.append(
             Document(
@@ -42,6 +51,12 @@ def load_pdf(pdf_path: Path) -> list[Document]:
                 text=text,
                 char_count=len(text),
             )
+        )
+    if skipped_pages:
+        pages = ", ".join(map(str, skipped_pages))
+        print(
+            f"Warning: {pdf_path.name}: skipped pages {pages} because little "
+            "text was extractable. Scanned pages may need OCR."
         )
     return documents
 
@@ -61,7 +76,10 @@ def load_all_pdfs(raw_dir: Path = RAW_DIR) -> pd.DataFrame:
         print(f"  -> {len(documents)} pages with text")
         all_documents.extend(documents)
 
-    dataframe = pd.DataFrame(asdict(document) for document in all_documents)
+    dataframe = pd.DataFrame(
+        (asdict(document) for document in all_documents),
+        columns=[field.name for field in fields(Document)],
+    )
     print(f"\nTotal: {len(dataframe)} pages from {len(pdf_paths)} PDFs")
     return dataframe
 
