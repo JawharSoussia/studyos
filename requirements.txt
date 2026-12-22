@@ -1,5 +1,6 @@
 # Direct application and notebook dependencies. Transitive packages are resolved by pip.
 datasets==5.1.0
+crewai[litellm]==1.15.54
 jupyter==1.1.1
 langchain-chroma==1.1.0
 langchain-core==1.7.0
