@@ -75,16 +75,23 @@ def validate_quiz(quiz: str) -> None:
         raise ValueError("Each quiz question must have exactly four options (A-D).")
 
     answer_key = quiz[answer_key_match.end() :]
-    answer_matches = [
-        (line, match)
-        for line in answer_key.splitlines()
+    answer_lines = answer_key.splitlines()
+    entry_positions = [
+        (idx, match)
+        for idx, line in enumerate(answer_lines)
         if (match := ANSWER_ENTRY.match(line))
     ]
-    answer_numbers = [int(match.group(1)) for _, match in answer_matches]
+    answer_numbers = [int(match.group(1)) for _, match in entry_positions]
     if set(answer_numbers) != expected_numbers or len(answer_numbers) != 10:
         raise ValueError("The answer key must include answers for questions 1-10.")
-    for line, match in answer_matches:
-        if not CITATION.search(line):
+    for pos, (line_idx, match) in enumerate(entry_positions):
+        end_idx = (
+            entry_positions[pos + 1][0]
+            if pos + 1 < len(entry_positions)
+            else len(answer_lines)
+        )
+        entry_block = "\n".join(answer_lines[line_idx:end_idx])
+        if not CITATION.search(entry_block):
             raise ValueError(
                 f"The answer key for question {match.group(1)} needs a source citation."
             )

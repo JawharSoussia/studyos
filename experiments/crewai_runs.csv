@@ -1,0 +1,4 @@
+provider,topic,status,elapsed_seconds,plan_citations,quiz_citations,study_plan_path,quiz_path,error
+groq,Factory Method,ok,37.6,0,10,C:\Users\souss\Desktop\OS\StudyOS\studyos\outputs\comparisons\groq\factory-method\study_plan.md,C:\Users\souss\Desktop\OS\StudyOS\studyos\outputs\comparisons\groq\factory-method\quiz.md,
+groq,SOLID principles,ok,10.7,6,10,C:\Users\souss\Desktop\OS\StudyOS\studyos\outputs\comparisons\groq\solid-principles\study_plan.md,C:\Users\souss\Desktop\OS\StudyOS\studyos\outputs\comparisons\groq\solid-principles\quiz.md,
+groq,Singleton,ok,9.8,10,10,C:\Users\souss\Desktop\OS\StudyOS\studyos\outputs\comparisons\groq\singleton\study_plan.md,C:\Users\souss\Desktop\OS\StudyOS\studyos\outputs\comparisons\groq\singleton\quiz.md,

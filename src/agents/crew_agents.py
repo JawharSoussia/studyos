@@ -73,11 +73,20 @@ def crew_llm(provider: Provider = DEFAULT_PROVIDER) -> LLM:
         )
 
     models = {
-        "groq": f"groq/{GROQ_MODEL}",
-        "openai": f"openai/{OPENAI_MODEL}",
-        "mistral": f"mistral/{MISTRAL_MODEL}",
+        "groq": f"groq/{os.getenv('GROQ_MODEL', GROQ_MODEL)}",
+        "openai": f"openai/{os.getenv('OPENAI_MODEL', OPENAI_MODEL)}",
+        "mistral": f"mistral/{os.getenv('MISTRAL_MODEL', MISTRAL_MODEL)}",
     }
-    return LLM(model=models[provider], api_key=api_key, temperature=0.1)
+    kwargs = {
+        "model": models[provider],
+        "api_key": api_key,
+        "temperature": 0.1,
+        "max_tokens": 4096,
+        "timeout": 120.0,
+    }
+    if provider == "groq" and "gpt-oss" in models[provider]:
+        kwargs["reasoning_effort"] = "low"
+    return LLM(**kwargs)
 
 
 def build_agents(
