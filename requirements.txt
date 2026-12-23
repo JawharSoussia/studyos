@@ -1,4 +1,6 @@
 # Direct application and notebook dependencies. Transitive packages are resolved by pip.
+autogen-agentchat==0.7.5
+autogen-ext[openai]==0.7.5
 datasets==5.1.0
 crewai[litellm]==1.15.54
 jupyter==1.1.1
