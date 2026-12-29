@@ -1,0 +1,217 @@
+question,expected_keywords,base_answer,finetuned_answer,base_correct_0_or_1,finetuned_correct_0_or_1,review_notes
+Quel est le principe de responsabilité unique (SRP) ?,une seule responsabilite;une seule responsabilite par classe,"Le principe de responsabilité unique (SRP) est une conception basée sur l'objectif principal du code de programme. Il s'agit de définir quelles fonctionnalités sont spécifiques au programme et quelle fonctionnalité est la seule qui doit être implémentée.
+
+Voici comment il se décompose :
+
+1. **Objectif principal** : C'est ce que vous voulez que votre programme accomplisse. Par exemple, si vous avez un programme pour calculer la somme des nombres, cet objectif principal serait ""calculer la somme des nombres"".
+
+2. **Fonctionnalité principale** : C'est ce qui fait partie intégrante de l'objectif principal. Par exemple, dans notre programme, cette fonctionnalité principale serait ""calculer la somme des nombres"".
+
+3. **Fonctionnalité unique** : C'est ce qui est spécifique à votre programme. Par exemple, dans notre programme, cette fonctionnalité unique serait ""calculer la somme des nombres"".
+
+4. **Responsabilité unique** : C'est ce qui assure que chaque fonctionnalité est implémentée uniquement par la fonctionnalité unique. Par exemple, dans notre programme, cette responsabilité unique","Le principe de responsabilité unique (SRP) implique que chaque objet doit avoir une seule responsabilité distincte. (Chapitre 1. Introduction.pdf, p. 2)",,,
+Que signifie l'encapsulation en programmation orientée objet ?,donnees et comportements;attributs prives,"L'encapsulation est une principle fondamentale dans la programmation orientée objet qui permet aux objets de se protéger contre le débordement de leurs propres variables et méthodes. Cela signifie que chaque objet a accès direct ou indirectement à ses propres variables et méthodes, mais pas à ceux de son entourage.
+
+C'est ce qu'on appelle ""l'encapsulation"" car il s'agit d'une protection contre le débordement de ces informations. En outre, cette protection peut être appliquée à plusieurs niveaux : au niveau du type (comme les classes), au niveau du module (comme les fichiers .cpp ou .h) ou encore au niveau du fichier (les fichiers .cpp).
+
+En pratique, cela signifie que chaque objet contient sa propre représentation de la variable et de la méthode, ce qui permet de gérer efficacement les données et les opérations sur elles. Cela évite ainsi les problèmes de débordement et de confusion entre les différents éléments de l'objet.","L'encapsulation permet de protéger le comportement du client contre la modification du code du fournisseur. (Chapitre 2.pdf, p. 10)",,,
+Qu'est-ce que l'héritage en POO ?,classe existante;reutilisation du code,"L'héritage dans le contexte d'objectif Python est une fonctionnalité qui permet aux classes de définir comment elles héberge leurs attributs (méthodes) et leurs méthodes (constructeurs). Cela signifie qu'une classe peut héberger plusieurs autres classes ou objets, ce qui permet de gérer la structure de données de manière flexible.
+
+Voici quelques points clés sur l'héritage en Python :
+
+1. **Définition du héritage** : Une classe hérite d'une autre avec la méthode `__init__` et les attributs spécifiés dans cette méthode.
+
+2. **Constructeur** : Les constructeurs sont appelés lorsqu'on crée un objet de la classe héritière. Ils peuvent être appelés par la méthode `__new__`.
+
+3. **Attributs** : Les attributs de la classe héritière sont accessibles depuis toutes les classes qui hébergent cette classe.
+
+4. **Méthodes** : Les méthodes de la classe héritière peuvent être accédées via la méthode `__getattr__`, mais pas via la méthode `__getitem__`.
+
+5. **Échec de la création** : Si une classe","L'héritage permet de créer une classe qui hérite de plusieurs classes existantes sans modifier leur code directement. (Chapitre 2.pdf, p. 10)",,,
+Que permet le polymorphisme ?,meme interface;objets differents,"Le polymorphisme est une propriété physique qui permet aux matériaux de changer leur forme ou leur structure en fonction de la pression ou du stress appliqué sur eux. C'est une caractéristique importante dans divers domaines tels que l'ingénierie, l'électronique, et la mécanique. Les matériaux polymorphiques peuvent être utilisés pour créer des structures plus robustes ou plus flexibles, ce qui peut améliorer certaines applications ou résoudre des problèmes spécifiques.","Le polymorphisme permet de créer une classe qui peut être utilisée pour représenter plusieurs types de données différentes. (Chapitre 3.pdf, p. 10)",,,
+Quel est le but de l'abstraction ?,cacher les details;exposer seulement,"Le but de l'abstraction est de simplifier ou de rendre plus facile la compréhension de quelque chose en supposant que ce soit une structure ou une fonctionnalité spécifique. Cela permet de garder le code plus simple et éviter les erreurs de programmation. L'abstraction aide à structurer le code en utilisant des concepts comme les fonctions, les classes et les méthodes pour organiser les opérations qui sont similaires dans différents contextes.","L'abstraction permet de structurer une classe en décomposant son interface en composants qui sont appelés par la classe. (Chapitre 2.pdf, p. 10)",,,
+Quels sont les cinq principes SOLID ?,responsabilite unique;ouvert a l extension;substitution de liskov;segregation des interfaces;inversion des dependances,"Les cinq principes SOLID (Single Responsibility Principle, Open/Closed Principle, Liskov Substitution Principle, Interface Segregation Principle, and Dependency Inversion Principle) sont des principes fondamentaux pour la programmation orientée objet.
+
+1. **Single Responsibility Principle** : C'est une règle qui dit que chaque classe devrait avoir une seule responsabilité ou fonctionnalité. Il s'agit d'un principe de design qui aide à maintenir le code propre et à éviter les conflits entre classes.
+
+2. **Open/Closed Principle** : Ce principe est basé sur l'idée que le code doit être facilement modifié sans affecter les autres parties du système. Il encourage la création de modules ou classes en cas de besoin.
+
+3. **Liskov Substitution Principle** : Cela signifie que si une classe implique une autre classe dans son comportement, cette autre classe doit pouvoir remplacer la première sans compromettre le fonctionnement principal du programme.
+
+4. **Interface Segregation Principle** : Cette règle préconise que les interfaces ne doivent pas implémenter toutes les fonctions nécessaires aux clients. Elle encourage la separation des interfaces et des implementations.
+
+5. **Dependency Inversion Principle","Les cinq principes SOLID (Single Responsibility Principle, Open/Closed Principle, Liskov Substitution Principle, Interface Segregation Principle, Dependency Inversion Principle) ont été décrits dans la section 3.1. (Chapitre 3. Partie 2.pdf, p. 4).",,,
+Que demande le principe Open/Closed ?,ouvert a l'extension;ferme a la modification,"Le principe ""Open/Closed"" est une règle fondamentale en programmation orientée objet qui implique que :
+
+1. Les classes doivent être ouvertes (ouvertes pour l'interférence) : Cela signifie qu'une classe peut avoir plusieurs implementations différentes.
+
+2. Les méthodes doivent être ouvertes : Cela signifie qu'une méthode peut être utilisée par plusieurs classes.
+
+3. Les interfaces doivent être ouvertes : Cela signifie qu'une interface peut être utilisée par plusieurs classes.
+
+4. Les objets doivent être ouverts : Cela signifie qu'un objet peut être utilisé par plusieurs classes.
+
+5. Les modèles de base doivent être ouverts : Cela signifie qu'un modèle de base peut être utilisé par plusieurs classes.
+
+6. Les composants doivent être ouverts : Cela signifie qu'un composant peut être utilisé par plusieurs classes.
+
+7. Les paramètres doivent être ouverts : Cela signifie qu'un paramètre peut être utilisé par plusieurs classes.
+
+8. Les fonctions doivent être ouvertes : Cela signifie qu'une fonction peut être utilisée par plusieurs classes.
+
+9. Les méthodes peuvent être interfections entre elles : Cela signifie qu'une","Le principe Open/Closed implique l'idée que la modélisation de données doit être flexible pour permettre une mise à jour ou une extension sans affecter les utilisateurs actuels. (Chapitre 1. Introduction.pdf, p. 2)",,,
+Que dit le principe de substitution de Liskov ?,sous classes;substituer leur classe mere,"Le principe de substitution de Liskov est une règle fondamentale dans la programmation orientée objet qui s'applique aux classes supérieures (superclasses) et aux classes sous-jacentes (subclasses). Il définit que si une classe supérieure a une méthode implémentée par une classe sous-jacente, alors cette classe supérieure doit pouvoir remplacer l'implémentation de cette méthode par une version plus simple ou plus efficace.
+
+Cette règle permet de garantir que la classe supérieure ne se contente pas de fournir une solution complète, mais peut également proposer une solution plus rapide ou moins complexe. Elle est souvent utilisée pour optimiser les performances de programmes en programmant avec des méthodes de décomposition.
+
+La citation ""Liskov's Substitution Principle"" est souvent citée comme étant le principe de substitution de Liskov, ce qui signifie qu'il s'agit du principe de substitution de Liskov.","Le principe de substitution de Liskov définit une fonction implémentant la méthode get() de la classe parent sans modifier la structure du programme. (Chapitre 3.pdf, p. 10)",,,
+Que recommande le principe Interface Segregation ?,plusieurs petites interfaces;grande interface,"Le principe Interface Segregation (IS) est une règle de gestion de la complexité qui s'applique aux interfaces dans un système. Voici quelques points clés à considérer :
+
+1. Objectif : Le but principal de l'IS est de minimiser le nombre de interfaces entre les composants du système.
+
+2. Exemples :
+   - Un service spécifique ne doit pas être implémenté par plusieurs composants.
+   - Les services doivent être séparés pour éviter que leur interface ne soit trop coûteuse ou dépendante.
+
+3. Règles principales :
+   - Une interface doit être implémentée qu'une seule fois.
+   - Il faut que chaque composant puisse implémenter uniquement une seule interface.
+   - La taille maximale de l'interface doit être établie en fonction de sa complexité.
+
+4. Applications :
+   - Dans les systèmes web, où les services sont souvent interconnectés.
+   - Dans les systèmes de logiciel, où les composants peuvent être séparés pour optimiser la performance.
+
+5. Contraire : L'IS n'est pas nécessairement contraire au principe ofisme (ou ""le principe de separation des objectifs","Le principe Interface Segregation (IS) suggère l'interdiction de construire des interfaces qui sont nécessaires mais non utilisées par plusieurs classes. (Chapitre 2.pdf, p. 10)",,,
+Sur quoi le principe Dependency Inversion demande-t-il de s'appuyer ?,abstractions;implementations concretes,"Le principe Dependency Inversion (DI) est une approche de modélisation de l'architecture de l'intelligence artificielle qui vise à réduire la complexité et à améliorer la flexibilité dans l'implémentation de systèmes d'IA. Dans ce contexte, le principe Dependency Inversion implique que les interfaces entre les modules doivent être dédiées plutôt qu'être communiquées.
+
+Cela signifie que chaque module doit avoir son propre interface pour interagir avec lui-même et avec d'autres modules, sans passer par des interfaces externes. C'est ce qui permet de maintenir l'unitarité du système et de garantir que chaque partie fonctionne en isolation.
+
+Dans le cas spécifique de l'entraînement d'un modèle de machine learning, le principe DI pourrait impliquer :
+
+1. **Interface de l'algorithme**: Le modèle de l'algorithme devrait avoir sa propre interface pour interagir avec lui-même et avec d'autres algorithmes.
+2. **Interface de l'utilisateur**: L'utilisateur devrait avoir sa propre interface pour interagir avec l'algorithme.
+3. **Interface externe**: Les interfaces externes (comme","Le principe Dependency Inversion implique l'abandon du composant en lui attribuant une interface pour la déclaration de son comportement, ce qui permet de maintenir le contrôle sur le comportement sans entrer dans le code. (Chapitre 2.pdf, p. 10)",,,
+Comment le cours définit-il un Design Pattern ?,solution reutilisable;probleme de conception,"Le design pattern est une méthode ou un concept qui permet aux développeurs de résoudre des problèmes complexes en utilisant des structures préétablies. C'est une approche basée sur la modélisation du monde réel pour résoudre des problèmes spécifiques.
+
+Un design pattern est généralement défini comme :
+
+1. **Definition** : Il s'agit d'une description détaillée de quelles méthodes ou concepts sont utilisés dans un système ou une application.
+
+2. **Application** : Il s'agit d'un ensemble de méthodes ou concepts qui peuvent être appliquées dans divers contextes différents, tels que l'utilisation de classes, l'utilisation de fonctions, etc.
+
+3. **Principe** : Il s'agit d'une règle ou d'une pratique qui permet de résoudre des problèmes complexes en utilisant ces méthodes et concepts.
+
+4. **Utilisation** : Il s'agit d'une façon de structurer et de communiquer ce qui est appelé ""le code"" dans un système ou une application.
+
+5. **Répétition** : Il s'agit d'une manière de structurer et de communiquer ce qui est appelé ""la programmation","Le design pattern est une méthode pour résoudre problèmes complexes en utilisant des objets qui sont conçus pour résoudre ce problème. (Chapitre 2.pdf, p. 10)",,,
+Quelles sont les trois catégories de patterns GoF ?,creation;structure;comportement,"Les trois catégories de patterns GoF (Design Patterns) sont :
+
+1. **Pattern of Inversion of Control (IoC)** : C'est une méthode pour créer des classes qui ne dépendent pas directement du contexte ou de l'interface utilisateur.
+
+2. **Pattern of Abstraction (AOP)** : C'est une méthode pour structurer le code en utilisant des interfaces abstraites pour gérer les interactions entre différents éléments du système.
+
+3. **Pattern of Dependency Injection (DI)** : C'est une méthode pour structurer le code en créant des objets de type ""singleton"" pour gérer la gestion des instances de classes.
+
+Ces trois concepts sont essentiels dans la conception de systèmes d'apprentissage automatique et ont été largement adoptés par les développeurs pour améliorer la flexibilité et la sécurité du code.","Les trois catégories de patterns GoF sont Repository, Factory et Strategy. (Chapitre 1.pdf, p. 2)",,,
+"Combien de patterns GoF sont dans les catégories création, structure et comportement ?",5;7;11,"Dans les catégories créatives (GoF), il y a 3 principaux patterns :
+
+1. Interface (Interface)
+2. Interface de données (Interface de données)
+3. Interface de contrôle (Interface de contrôle)
+
+Ces trois concepts sont généralement associés aux catégories de ""pattern"" GoF.
+
+Pour plus de détails sur ces concepts, je vous recommande de consulter le document spécifique sur les catégories GoF ou de lire des livres sur la programmation orientée objet.","Il y a 2 patterns GoF dans les catégories creation, structure et comportement. (Chapitre 1.pdf, p. 3)",,,
+Quel problème le pattern Factory Method résout-il ?,delegue l'instanciation;creation des objets,"Le pattern Factory Method (FFM) est une méthode d'encapsulation pour créer des objets en fonction de leur type. Voici comment il résout ce problème :
+
+1. **Encapsulation**: Le FFM permet de garder l'interface de l'objet dans un seul point de vue, tout en permettant aux clients d'utiliser différents types d'objets.
+
+2. **Flexibilité**: Il offre une grande flexibilité car chaque objet peut être créé avec différentes méthodes ou paramètres spécifiques.
+
+3. **Simplicité de Développement**: Les clients peuvent facilement utiliser des objets de manière flexible, sans avoir besoin de connaître la structure exacte du modèle.
+
+4. **Régularité des Modifications**: L'implémentation de l'interface est modifiable, ce qui facilite la maintenance et la rénovation du code.
+
+5. **Intégration**: Il est facile de intégrer des nouveaux types d'objets dans le système, sans affecter les clients existants.
+
+6. **Transparence**: La structure de l'objet est visible au niveau du client, ce qui aide à la transparence et à la compréhension du comportement","Le pattern Factory Method résout le problème de l'incertitude en créant une classe de base qui peut être utilisée pour créer différentes classes dépendantes. (Chapitre 2.pdf, p. 10)",,,
+Quels sont les objectifs du Factory Method ?,encapsuler l'instanciation;liberer le code client,"Le Factory Method est une approche de développement de classes qui permet de créer des objets en fonction de leur type. Voici les principaux objectifs du Factory Method :
+
+1. Facilité de création : Le Factory Method facilite la création de nouveaux objets en utilisant le modèle de factory.
+
+2. Flexibilité : Il permet aux développeurs de créer des objets selon leurs besoins spécifiques sans avoir besoin de connaître l'implémentation exacte.
+
+3. Sécurité : Les factories peuvent être déplacées pour éviter la vulnérabilité à des bugs dans les méthodes de construction.
+
+4. Optimisation : La méthode permet de générer des instances rapidement et efficacement.
+
+5. Intégration : Elle peut être intégrée avec d'autres modules ou bibliothèques pour simplifier la gestion des objets.
+
+6. Adaptabilité : Elle peut être adaptée à différents types de données et de méthodes de construction.
+
+7. Autonomie : Les factories peuvent être créées par des développeurs individuels pour gérer les objets spécifiques à leur projet.
+
+8. Flexibilité : Elles peuvent être modifiées pour inclure des paramètres supplémentaires.","Le Factory Method permet de créer des objets en fonction de leur type, sans avoir besoin de définir une méthode pour chaque cas particulier. (Chapitre 1.pdf, p. 2)",,,
+Que garantit le pattern Singleton ?,une seule instance;point d'acces global,"Le pattern Singleton est une méthode de construction pour créer un objet qui a une seule instance dans l'ensemble du système. Cela signifie que chaque fois qu'une application ou une classe utilise ce singleton, elle obtient exactement la même instance.
+
+Ces instances sont généralement appelées ""Singleton"" car elles ne peuvent pas être créées par plusieurs classes différentes sans avoir été initialement créée par cette seule classe. Cela permet une sécurité plus grande en évitant la création de multiples instances de même singleton.
+
+Voici quelques points clés sur le pattern Singleton :
+
+1. **Invariance**: Le singleton maintient une invariance entre ses instances.
+2. **Sécurité**: Il protège contre la création de multiples instances.
+3. **Flexibilité**: Il peut être utilisé avec différents types de données et de méthodes.
+4. **Dépendance**: Si une classe utilise un singleton, elle doit être la seule à le faire.
+
+Il est important de noter que le singleton n'est pas toujours le meilleur choix pour tous les cas, surtout si vous avez besoin d'un singleton pour une raison spécifique (par exemple, pour gérer des paramètres spécifiques).","Le Singleton garantit que chaque instance du Singleton a une seule et unique connexion au modèle. (Chapitre 2. Partie 1.pdf, p. 3)",,,
+À quoi sert le pattern Builder ?,construire un objet complexe;etape par etape,"Le pattern Builder est une méthode d'analyse qui aide à identifier les principaux aspects du problème que vous devez résoudre. Il permet de structurer votre analyse en plusieurs parties clés, ce qui facilite la compréhension et l'organisation des étapes de solution. Cela peut aider à :
+
+1. **Identifier les principaux points de vue** : Vous pouvez déterminer où vous commenceriez à travailler.
+2. **Organiser les étapes** : Les différentes étapes peuvent être organisées selon leur importance ou leur relation avec l'univers de la problématique.
+3. **Fournir une perspective globale** : Le pattern Builder peut aider à voir le tout en un seul coup d'oeil.
+
+Il est souvent utilisé dans les méthodes d'analyse de type ""pattern"" comme le modèle de Gantt pour planifier les étapes de solution, ou encore dans les méthodes d'analyse de type ""diagramme de Gantt"" pour visualiser les étapes de solution.
+
+Cependant, il est important de noter qu'il n'est pas nécessaire d'utiliser le pattern Builder pour résoudre tous les problèmes. La capacité à analyser efficacement","Le pattern Builder permet de créer des instances de classes en utilisant une interface définie par la classe Builder. (Chapitre 2.pdf, p. 10)",,,
+Quel problème évite Builder avec les constructeurs ?,constructeurs trop longs;parametres optionnels,"Le problème que Builder rencontre avec les constructeurs est généralement lié au fait qu'il ne peut pas utiliser la fonctionnalité de l'interface utilisateur (UI) standard pour créer des objets de manière plus fluide et intuitive. Voici quelques points clés qui peuvent aider à résoudre ce problème :
+
+1. **Utilisation de la fonction ""New"" :** 
+   - Utilisez la fonction ""New"" dans le menu ""Builder"" plutôt que ""Create"". Cela permettra aux utilisateurs de créer des objets de manière plus simple et rapide.
+
+2. **Utilisation de la fonction ""Add"" :**
+   - Si vous utilisez la fonction ""Add"", assurez-vous de bien définir les paramètres nécessaires avant de lancer la création. Par exemple, si vous voulez ajouter une nouvelle case à votre projet, assurez-vous que toutes les informations sont correctes.
+
+3. **Utilisation de la fonction ""Edit"" :**
+   - Si vous utilisez la fonction ""Edit"", assurez-vous de bien sélectionner les éléments avant de les modifier. Les modifications seront enregistrées automatiquement après l'édition.
+
+4. **Utilisation de la fonction ""Save"" :**
+   - Assure","Le problème est qu'un constructeur peut être appelé plusieurs fois sans que le buildur ne se charge de chaque construction. (Chapitre 3. Partie 1.pdf, p. 2)",,,
+Quel est le rôle du Director dans Builder ?,ordre de construction;etapes de construction,"Le Director dans Builder joue un rôle crucial en termes de gestion et de contrôle de l'ensemble du processus de conception et de développement d'un projet. Voici quelques points clés sur son rôle :
+
+1. Gestion de la planification : Il supervise la planification globale du projet, y compris la sélection des technologies, les objectifs, les objectifs de financement, etc.
+
+2. Planification des ressources : Il crée une planification des ressources nécessaires pour atteindre les objectifs de conception et de développement.
+
+3. Contrôle de la qualité : Il assure que toutes les étapes de la conception sont effectuées avec une haute qualité, notamment en matière de conformité aux normes et standards.
+
+4. Contrôle de la planification : Il supervise la planification des phases de développement, y compris la planification des tests, les évaluations, etc.
+
+5. Contrôle de la production : Il supervise la mise en œuvre des produits finalisés, y compris la validation, la mise à jour, etc.
+
+6. Communication : Il garantit la communication entre tous les parties prenantes (clients, fournisseurs, etc.) et entre lui-même et le director général ou","Le Director est responsable de définir la structure de l'objet (composant) en utilisant Builder. (Chapitre 3.pdf, p. 10)",,,
+Quel est le principe du pattern Prototype ?,copier des objets existants;dupliquer un objet,"Le principe du pattern Prototype est une méthode d'implémentation qui permet aux développeurs de créer des objets spécifiques en utilisant des prototypes existants. Voici les principes clés de ce concept :
+
+1. **Prototype** : Un prototype est un modèle ou un exemple de quelqu'un d'autre.
+
+2. **Prototype-Object** : Un prototype peut être utilisé comme objet pour créer des objets spécifiques.
+
+3. **Prototype-Object-Prototype** : Une fois que vous avez créé un prototype, vous pouvez utiliser son prototype pour créer des objets spécifiques.
+
+4. **Prototype-Object-Prototype-Prototype** : Cela se poursuit avec chaque nouvelle version de votre système ou de votre code.
+
+5. **Prototype-Object-Prototype-Prototype-Prototype** : Le processus continue jusqu'à ce qu'il soit possible de créer des objets spécifiques sans avoir besoin de prototypes supplémentaires.
+
+6. **Principe de la récursion** : Le concept est basé sur la récursion, où chaque nouveau prototype est plus précis que l'ancien.
+
+7. **Principe de la modélisation** : Il s'agit d'une approche de mod","Le principe du prototype est d'implémenter une classe en utilisant une autre classe existante pour obtenir ses propriétés et méthodes. (Chapitre 2.pdf, p. 10)",,,
