@@ -9,3 +9,8 @@ data/processed/
 data/raw/
 .ipynb_checkpoints/
 data/chroma/
+experiments/lora-studyos/*
+!experiments/lora-studyos/adapter_config.json
+!experiments/lora-studyos/training_metrics.json
+!experiments/lora-studyos/training_log.json
+experiments/text_classifier.pt

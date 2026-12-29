@@ -1,0 +1,29 @@
+{
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dataset_path": "/kaggle/working/study_qa.jsonl",
+  "train_examples": 198,
+  "eval_examples": 22,
+  "epochs": 3.0,
+  "learning_rate": 0.0002,
+  "lora_rank": 8,
+  "dtype": "torch.float32",
+  "device": "Tesla T4",
+  "train_metrics": {
+    "train_runtime": 96.8484,
+    "train_samples_per_second": 6.133,
+    "train_steps_per_second": 0.774,
+    "total_flos": 178806231115776.0,
+    "train_loss": 1.6233669916788738,
+    "epoch": 3.0
+  },
+  "eval_metrics": {
+    "eval_loss": 1.1013346910476685,
+    "eval_runtime": 0.8229,
+    "eval_samples_per_second": 26.736,
+    "eval_steps_per_second": 13.368,
+    "eval_entropy": 1.1476594697345386,
+    "eval_mean_token_accuracy": 0.7596654946153815,
+    "eval_num_tokens": 76152.0,
+    "epoch": 3.0
+  }
+}
