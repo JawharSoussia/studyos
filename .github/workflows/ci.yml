@@ -24,6 +24,7 @@ jobs:
           pip install \
             fastapi uvicorn httpx pydantic python-dotenv \
             pandas langchain-text-splitters langchain-core \
+            langchain-chroma langchain-huggingface \
             langchain-openai langchain-mistralai \
             langgraph mlflow pytest ruff black
 
@@ -41,8 +42,11 @@ jobs:
   docker-build:
     runs-on: ubuntu-latest
     needs: lint-test
-    if: hashFiles('docker/Dockerfile') != ''
     steps:
       - uses: actions/checkout@v4
       - name: Build Docker image (no push)
+        if: hashFiles('docker/Dockerfile') != ''
         run: docker build -f docker/Dockerfile -t studyos:ci .
+      - name: Skip Docker build until Phase 8
+        if: hashFiles('docker/Dockerfile') == ''
+        run: echo "docker/Dockerfile not found yet (added in Phase 8) — skipping build."
