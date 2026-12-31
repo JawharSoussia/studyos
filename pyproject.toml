@@ -12,6 +12,7 @@ exclude = '(\.venv|\.venv-crewai|\.crewai_store|mlruns|notebooks)'
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 markers = [
     "integration: marks tests that require local vector store or external APIs",
 ]
