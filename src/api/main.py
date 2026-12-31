@@ -13,6 +13,12 @@ load_dotenv()
 app = FastAPI(title="StudyOS API", version="0.1.0")
 
 
+def _generate_study_material(topic: str, provider: Provider) -> dict[str, str]:
+    from src.agents.study_crew import generate_study_material
+
+    return generate_study_material(topic, provider=provider)
+
+
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=3, max_length=500)
     provider: Provider = DEFAULT_PROVIDER
@@ -57,9 +63,7 @@ def ask_endpoint(req: AskRequest) -> dict[str, object]:
 def studyplan_endpoint(req: StudyPlanRequest) -> dict[str, object]:
     """Generate a study plan and quiz using the Phase 4 CrewAI team."""
     try:
-        from src.agents.study_crew import generate_study_material
-
-        result = generate_study_material(req.topic, provider=req.provider)
+        result = _generate_study_material(req.topic, provider=req.provider)
         return {
             "topic": req.topic,
             "provider": result.get("provider", req.provider),

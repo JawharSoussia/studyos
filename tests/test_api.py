@@ -58,7 +58,7 @@ def test_studyplan_endpoint_returns_mocked_material() -> None:
         "quiz": "Quiz [S1]",
         "provider": "ollama",
     }
-    with patch("src.agents.study_crew.generate_study_material", return_value=fake_result):
+    with patch("src.api.main._generate_study_material", return_value=fake_result):
         response = client.post(
             "/studyplan",
             json={"topic": "Factory Method", "provider": "ollama"},
