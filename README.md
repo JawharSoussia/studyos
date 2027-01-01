@@ -1,7 +1,47 @@
 # StudyOS
 
-StudyOS provides a FastAPI service for answering questions from course material.
-The Docker Compose stack runs the API and a persistent MLflow tracking server.
+**An AI study companion that answers from local course PDFs with retrieval citations.**
+
+![StudyOS Streamlit chat](docs/studyos-streamlit.png)
+
+![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![Docker](https://img.shields.io/badge/docker-compose-ready-2496ED)
+
+## Features
+
+- Retrieval-augmented answers from a local ChromaDB index
+- Page-aware citations from the course PDFs
+- Ollama default plus optional Groq, OpenAI, and Mistral providers
+- FastAPI endpoints for `/ask` and `/studyplan`
+- Streamlit chat UI with provider and retrieval controls
+- CrewAI study-plan and quiz generation
+- LangGraph critique/regenerate workflow
+- AutoGen Answerer/Critic debate
+- LoRA fine-tuning experiments and MLflow tracking
+
+## Architecture
+
+See [docs/architecture.md](docs/architecture.md). It includes the application flow and
+[LangGraph workflow](experiments/langgraph_workflow.mmd).
+
+```mermaid
+flowchart LR
+    PDF[Course PDFs] --> ING[pypdf ingestion]
+    ING --> CHUNK[LangChain chunking]
+    CHUNK --> EMB[Multilingual Hugging Face embeddings]
+    EMB --> CHROMA[(ChromaDB)]
+    CHROMA --> RAG[RAG chain]
+    RAG --> API[FastAPI :8000]
+    RAG --> LG[LangGraph critique loop]
+    RAG --> CREW[CrewAI study plan]
+    LG --> API
+    CREW --> API
+    API --> UI[Streamlit :8501]
+    API --> MLFLOW[MLflow :5000]
+    COMPOSE[Docker Compose] -.-> API
+    COMPOSE -.-> MLFLOW
+```
 
 ## Docker quickstart
 
@@ -53,3 +93,75 @@ without deleting persisted data using
 `docker compose -f docker/docker-compose.yml down`.
 
 Never commit `.env` or API keys.
+
+## Manual quickstart
+
+From the repository root:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+
+# Terminal 1
+uvicorn src.api.main:app --port 8000
+
+# Terminal 2
+streamlit run src/api/app.py
+```
+
+Open <http://localhost:8501>. Ask a question such as:
+
+> Que fait le pattern Factory Method ?
+
+The API must already have `data/processed/documents.parquet` and a populated
+Chroma index. Start Ollama and pull the configured model with
+`ollama pull qwen3:4b` for the default local provider.
+
+## Demo
+
+Demo video: not yet published. A verified run should show the Streamlit answer,
+citations, study plan and quiz, LangGraph retry trace, and MLflow runs.
+
+## Stack
+
+| Term | Use in StudyOS |
+|---|---|
+| Python | Application, ingestion, agents, tests, and scripts |
+| LLM | Ollama, Groq, OpenAI, and Mistral chat providers |
+| OpenAI | Optional hosted provider |
+| Mistral AI | Optional hosted provider and LangChain integration |
+| Hugging Face | Multilingual embeddings and fine-tuning |
+| RAG | Retrieved course context plus cited answers |
+| LangChain | Chunking, embeddings, retrieval, and LLM chains |
+| LangGraph | Critique and regenerate workflow |
+| CrewAI | Researcher-to-teacher study material team |
+| AutoGen | Answerer/Critic debate |
+| PyTorch | Fine-tuning and from-scratch classifier work |
+| MLOps | MLflow tracking, registry, pytest, and GitHub Actions |
+| Docker | API and MLflow Compose deployment |
+| Streamlit | Interactive chat front end |
+
+## Project structure
+
+```text
+src/
+  api/           FastAPI and Streamlit
+  ingestion/     PDF loading and course dataset preparation
+  rag/           chunking, embeddings, retrieval, providers
+  agents/        LangGraph, CrewAI, and AutoGen
+  model/         PyTorch and LoRA training
+tests/           API, RAG, agent, and MLOps tests
+docs/            Architecture documentation
+docker/          Dockerfiles and Compose configuration
+experiments/     evaluation outputs and training artifacts
+.github/         CI workflow
+```
+
+## Roadmap
+
+The detailed implementation phases are in [../phase-0-setup.md](../phase-0-setup.md)
+through [../phase-9-portfolio.md](../phase-9-portfolio.md).
+
+See [LEARNINGS.md](LEARNINGS.md) for implementation and problem-solving notes.
