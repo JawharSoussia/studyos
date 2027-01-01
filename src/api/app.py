@@ -9,7 +9,7 @@ import streamlit as st
 
 API_URL = os.getenv("STUDYOS_API_URL", "http://localhost:8000")
 
-st.set_page_config(page_title="StudyOS", page_icon="", layout="wide")
+st.set_page_config(page_title="StudyOS", layout="wide")
 
 st.title("StudyOS — your AI study companion")
 st.caption("Ask anything from your course notes. Answers include citations.")
@@ -50,7 +50,7 @@ with chat_tab:
                 r.raise_for_status()
                 answer = r.json()["answer"]
             except requests.RequestException as exc:
-                answer = f" API error: {exc}. Is the FastAPI service running at {API_URL}?"
+                answer = f"API error: {exc}. Is the FastAPI service running at {API_URL}?"
             st.markdown(answer)
             st.session_state.messages.append({"role": "assistant", "content": answer})
 
@@ -72,9 +72,7 @@ with study_tab:
                 response.raise_for_status()
                 material = response.json()
             except requests.RequestException as exc:
-                st.error(
-                    f"API error: {exc}. Is the FastAPI service running at {API_URL}?"
-                )
+                st.error(f"API error: {exc}. Is the FastAPI service running at {API_URL}?")
             else:
                 plan_col, quiz_col = st.columns(2)
                 with plan_col:
