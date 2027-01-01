@@ -159,9 +159,4 @@ experiments/     evaluation outputs and training artifacts
 .github/         CI workflow
 ```
 
-## Roadmap
-
-The detailed implementation phases are in [../phase-0-setup.md](../phase-0-setup.md)
-through [../phase-9-portfolio.md](../phase-9-portfolio.md).
-
 See [LEARNINGS.md](LEARNINGS.md) for implementation and problem-solving notes.
