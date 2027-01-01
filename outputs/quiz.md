@@ -1,76 +1,91 @@
-**Factory Method Quiz**
+1. Which of the following is a primary objective of the Singleton pattern in software design?  
+A. To allow multiple instances of a class to be created dynamically  
+B. To ensure only one instance of a class exists in a system  
+C. To enable inheritance from multiple parent classes  
+D. To reduce the number of methods in a class  
 
-1. What is the primary function of the Factory Method pattern?  
-   A. Replace constructors with static methods  
-   B. Delegate object instantiation to a specific method  
-   C. Provide a global instance of a class  
-   D. Enforce singleton behavior  
+B — The research states: "Contrôler l’unicité : empêcher la création de plusieurs instances d’une même classe." [S1]  
 
-2. What does the Factory Method delegate?  
-   A. Method overriding  
-   B. Object instantiation  
-   C. Data persistence  
-   D. Exception handling  
+2. What is the main purpose of providing a global access point in a Singleton pattern?  
+A. To allow users to create new instances without restrictions  
+B. To render the instance accessible in a centralized manner  
+C. To hide the implementation details of the class  
+D. To increase the complexity of object creation  
 
-3. What benefit does allowing subclasses to decide which type of object to create provide?  
-   A. Faster execution  
-   B. Enhanced flexibility and extensibility  
-   C. Reduced memory usage  
-   D. Simplified syntax  
+B — The research states: "Fournir un point d’accès global : rendre l’instance accessible de manière centralisée." [S1]  
 
-4. Which of the following is an objective of the Factory Method?  
-   A. Encapsulate instantiation of concrete objects  
-   B. Encapsulate algorithm logic  
-   C. Encapsulate data storage  
-   D. Encapsulate UI rendering  
+3. Which of the following is a direct benefit of using the Singleton pattern in memory management?  
+A. It increases the number of objects created in the system  
+B. It avoids unnecessary duplication of expensive objects  
+C. It allows for parallel execution of all instances  
+D. It reduces the need for object initialization  
 
-5. Which design principle is followed by separating responsibilities in the Factory Method?  
-   A. Open/Closed Principle  
-   B. Single Responsibility Principle  
-   C. Liskov Substitution Principle  
-   D. Interface Segregation Principle  
+B — The research states: "Réduire la consommation mémoire : éviter la duplication inutile d’objets coûteux." [S1]  
 
-6. In the machine‑learning example, what interface is defined for metrics?  
-   A. MetricEvaluator  
-   B. Metric  
-   C. EvaluationMetric  
-   D. MetricInterface  
+4. What does the principle of "encapsuler ce qui varie" mean in software design?  
+A. To combine stable and variable components into one class  
+B. To isolate what changes from what remains stable  
+C. To remove all variables from the system  
+D. To ensure all components are updated simultaneously  
 
-7. Which concrete metric uses `sklearn.metrics.accuracy_score`?  
-   A. F1Metric  
-   B. AccuracyMetric  
-   C. RecallMetric  
-   D. PrecisionMetric  
+B — The research states: "Isoler ce qui change de ce qui reste stable." [S2]  
 
-8. Which concrete metric uses `sklearn.metrics.f1_score` in macro mode?  
-   A. AccuracyMetric  
-   B. RecallMetric  
-   C. F1Metric  
-   D. PrecisionMetric  
+5. In data science systems, which of the following components is considered stable?  
+A. The method of preprocessing  
+B. The metric used for evaluation  
+C. The pipeline global (split, train, evaluate)  
+D. The model architecture  
 
-9. What is the role of the `MetricCreator` abstract factory?  
-   A. To implement the evaluate method  
-   B. To declare the factory method `create_metric()`  
-   C. To store metric results  
-   D. To configure the pipeline  
+C — The research states: "ce qui est stable : le pipeline global (split, train, evaluate)." [S2]  
 
-10. Why is the Factory Method useful in machine‑learning pipelines?  
-    A. It reduces code size  
-    B. It improves flexibility by allowing dynamic metric selection  
-    C. It speeds up training  
-    D. It eliminates the need for evaluation metrics  
+6. Which of the following components is identified as varying frequently in a data science pipeline?  
+A. The overall pipeline structure  
+B. The data split strategy  
+C. The model, the metric, the method of pre-treatment  
+D. The evaluation environment  
 
----
+C — The research states: "ce qui varie le plus souvent : le modèle, la métrique, la méthode de prétraitement." [S2]  
 
-## Answer Key
+7. What design tools are used to manage variable components in a system according to the research?  
+A. Only inheritance  
+B. Only abstraction  
+C. Abstraction, inheritance, or composition  
+D. Only composition  
 
-1. **B** — The Factory Method delegates object instantiation to a specific method instead of calling a constructor directly. **[S1]**  
-2. **B** — The pattern delegates the creation of objects to a factory method. **[S1]**  
-3. **B** — Allowing subclasses to decide which type of object to create enhances flexibility and extensibility. **[S1]**  
-4. **A** — Encapsulating the instantiation of concrete objects is listed as an objective. **[S3]**  
-5. **B** — The pattern follows SRP by separating responsibilities. **[S3]**  
-6. **B** — The example defines an interface named `Metric`. **[S2]**  
-7. **B** — `AccuracyMetric` uses `sklearn.metrics.accuracy_score`. **[S2]**  
-8. **C** — `F1Metric` uses `sklearn.metrics.f1_score` in macro mode. **[S2]**  
-9. **B** — `MetricCreator` declares the factory method `create_metric()`. **[S2]**  
-10. **B** — Using the Factory Method improves flexibility by allowing dynamic selection of metrics. **[S4]**
+C — The research states: "On utilise l’abstraction, héritage, ou composition pour gérer ça." [S2]  
+
+8. What is the main benefit of encapsulating variable components in a data science system?  
+A. It increases the speed of data processing  
+B. It makes the system more extensible and maintainable  
+C. It reduces the need for testing  
+D. It eliminates the need for pipelines  
+
+B — The research states: "En encapsulant les parties variables dans des classes/stratégies, on rend le système extensible et maintenable." [S2]  
+
+9. How does the Singleton pattern contribute to system consistency?  
+A. By allowing multiple instances to share different data  
+B. By ensuring all parts of the system use the same state  
+C. By increasing the number of available objects  
+D. By removing all shared variables  
+
+B — The research states: "Assurer la cohérence : partager le même état dans tout le système." [S1]  
+
+10. Which of the following statements is directly supported by the research regarding the use of Singleton?  
+A. It should be applied to every class in a system  
+B. It ensures only one instance exists and provides centralized access  
+C. It eliminates the need for abstraction  
+D. It allows for dynamic object creation without constraints  
+
+B — The research states: "Contrôler l’unicité : empêcher la création de plusieurs instances d’une même classe. Fournir un point d’accès global : rendre l’instance accessible de manière centralisée." [S1]  
+
+## Answer Key  
+1. B — The research states: "Contrôler l’unicité : empêcher la création de plusieurs instances d’une même classe." [S1]  
+2. B — The research states: "Fournir un point d’accès global : rendre l’instance accessible de manière centralisée." [S1]  
+3. B — The research states: "Réduire la consommation mémoire : éviter la duplication inutile d’objets coûteux." [S1]  
+4. B — The research states: "Isoler ce qui change de ce qui reste stable." [S2]  
+5. C — The research states: "ce qui est stable : le pipeline global (split, train, evaluate)." [S2]  
+6. C — The research states: "ce qui varie le plus souvent : le modèle, la métrique, la méthode de prétraitement." [S2]  
+7. C — The research states: "On utilise l’abstraction, héritage, ou composition pour gérer ça." [S2]  
+8. B — The research states: "En encapsulant les parties variables dans des classes/stratégies, on rend le système extensible et maintenable." [S2]  
+9. B — The research states: "Assurer la cohérence : partager le même état dans tout le système." [S1]  
+10. B — The research states: "Contrôler l’unicité : empêcher la création de plusieurs instances d’une même classe. Fournir un point d’accès global : rendre l’instance accessible de manière centralisée." [S1]
